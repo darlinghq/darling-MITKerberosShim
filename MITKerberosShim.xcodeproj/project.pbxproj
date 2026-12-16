@@ -91,6 +91,8 @@
 		1CC0D81D1108EDC600D084BB /* krb5.conf.in in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 1CC0D8151108ED7600D084BB /* krb5.conf.in */; };
 		1CEDD250106303EE008A482B /* Kerberos.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EB0F29BF1000160500224B2D /* Kerberos.framework */; };
 		1CF9E7CA10605843009E3024 /* Krb4DeprecatedAPIs.c in Sources */ = {isa = PBXBuildFile; fileRef = 1CF9E7C910605843009E3024 /* Krb4DeprecatedAPIs.c */; };
+		847C35902A57890B00D003D4 /* gssapi.modulemap in install include */ = {isa = PBXBuildFile; fileRef = 847C358F2A5787EA00D003D4 /* gssapi.modulemap */; };
+		847C35912A57890B00D003D4 /* krb5.modulemap in install include */ = {isa = PBXBuildFile; fileRef = 847C358E2A57873F00D003D4 /* krb5.modulemap */; };
 		E1EAC85D21506EE8004684C0 /* heim-proxy.c in Sources */ = {isa = PBXBuildFile; fileRef = E1EAC85C21506EE8004684C0 /* heim-proxy.c */; };
 		E1EAC86121506F51004684C0 /* libHeimdalProxy.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = E1EAC85821506EAF004684C0 /* libHeimdalProxy.dylib */; };
 		E1EAC862215071B5004684C0 /* Heimdal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EB0F2A3F1000310300224B2D /* Heimdal.framework */; };
@@ -375,6 +377,8 @@
 			dstPath = "$(HEIMDAL_ROOT)/usr/include";
 			dstSubfolderSpec = 0;
 			files = (
+				847C35902A57890B00D003D4 /* gssapi.modulemap in install include */,
+				847C35912A57890B00D003D4 /* krb5.modulemap in install include */,
 				EB2747F610883A3700AAB294 /* com_err.h in install include */,
 				EB2747F710883A3700AAB294 /* gssapi.h in install include */,
 				EB2747F810883A3700AAB294 /* krb5.h in install include */,
@@ -506,6 +510,8 @@
 		1C82A7DE10C5CA3900115F67 /* test-krb5 */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "test-krb5"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1CC0D8151108ED7600D084BB /* krb5.conf.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = krb5.conf.in; path = test/krb5.conf.in; sourceTree = "<group>"; };
 		1CF9E7C910605843009E3024 /* Krb4DeprecatedAPIs.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = Krb4DeprecatedAPIs.c; sourceTree = "<group>"; };
+		847C358E2A57873F00D003D4 /* krb5.modulemap */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.module-map"; name = krb5.modulemap; path = "mit-include/krb5.modulemap"; sourceTree = "<group>"; };
+		847C358F2A5787EA00D003D4 /* gssapi.modulemap */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.module-map"; name = gssapi.modulemap; path = "mit-include/gssapi.modulemap"; sourceTree = "<group>"; };
 		8D576317048677EA00EA77CD /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E1EAC85821506EAF004684C0 /* libHeimdalProxy.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libHeimdalProxy.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		E1EAC85C21506EE8004684C0 /* heim-proxy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = "heim-proxy.c"; sourceTree = "<group>"; };
@@ -960,6 +966,8 @@
 		EB27476E108839F300AAB294 /* mit-include */ = {
 			isa = PBXGroup;
 			children = (
+				847C358F2A5787EA00D003D4 /* gssapi.modulemap */,
+				847C358E2A57873F00D003D4 /* krb5.modulemap */,
 				EB27477010883A1500AAB294 /* gssapi */,
 				EB27477510883A1500AAB294 /* krb5 */,
 				EB27476F10883A1500AAB294 /* com_err.h */,
@@ -2023,6 +2031,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_MODULE_VERIFIER = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
@@ -2038,6 +2047,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEIMDAL_ROOT = "";
+				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "c++ c objective-c++ objective-c";
 				ONLY_ACTIVE_ARCH = YES;
 				RUN_CLANG_STATIC_ANALYZER = YES;
 				SDKROOT = macosx.internal;
@@ -2066,6 +2076,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_MODULE_VERIFIER = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -2080,6 +2091,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEIMDAL_ROOT = "";
+				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "c++ c objective-c++ objective-c";
 				SDKROOT = macosx.internal;
 			};
 			name = Release;
@@ -2174,6 +2186,7 @@
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 5.0.0;
 				DYLIB_CURRENT_VERSION = 6.0.0;
+				ENABLE_MODULE_VERIFIER = YES;
 				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/exported-symbols";
 				FRAMEWORK_SEARCH_PATHS = (
 					/System/Library/Frameworks,
@@ -2184,6 +2197,7 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				INFOPLIST_FILE = "Kerberos-Info.plist";
+				INSTALLHDRS_COPY_PHASE = YES;
 				INSTALL_PATH = "$(HEIMDAL_ROOT)/System/Library/Frameworks";
 				IS_ZIPPERED = YES;
 				MODULEMAP_FILE = Modules/Kerberos.modulemap;
@@ -2206,6 +2220,7 @@
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 5.0.0;
 				DYLIB_CURRENT_VERSION = 6.0.0;
+				ENABLE_MODULE_VERIFIER = YES;
 				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/exported-symbols";
 				FRAMEWORK_SEARCH_PATHS = (
 					/System/Library/Frameworks,
@@ -2215,6 +2230,7 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				INFOPLIST_FILE = "Kerberos-Info.plist";
+				INSTALLHDRS_COPY_PHASE = YES;
 				INSTALL_PATH = "$(HEIMDAL_ROOT)/System/Library/Frameworks";
 				IS_ZIPPERED = YES;
 				MODULEMAP_FILE = Modules/Kerberos.modulemap;
@@ -2233,6 +2249,7 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_MODULE_VERIFIER = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -2242,6 +2259,7 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_MODULE_VERIFIER = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -2251,6 +2269,7 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_MODULE_VERIFIER = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -2260,6 +2279,7 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_MODULE_VERIFIER = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -2363,6 +2383,7 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
+				ENABLE_MODULE_VERIFIER = YES;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				PRODUCT_NAME = "Raft files";
@@ -2376,6 +2397,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_MODULE_VERIFIER = YES;
 				PRODUCT_NAME = "Raft files";
 				ZERO_LINK = NO;
 			};
@@ -2434,6 +2456,7 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
+				ENABLE_MODULE_VERIFIER = YES;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				PRODUCT_NAME = All;
@@ -2447,6 +2470,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_MODULE_VERIFIER = YES;
 				PRODUCT_NAME = All;
 				ZERO_LINK = NO;
 			};

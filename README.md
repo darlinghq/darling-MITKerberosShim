@@ -2,7 +2,7 @@
 
 ## Upstream URL
 
-https://github.com/apple-oss-distributions/MITKerberosShim/tree/MITKerberosShim-79
+https://github.com/apple-oss-distributions/MITKerberosShim/tree/MITKerberosShim-88
 
 ## Updating Source
 
